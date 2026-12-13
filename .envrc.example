@@ -1,0 +1,18 @@
+# .envrc.example: copy it to .envrc, then run `direnv allow` once.
+#   cp .envrc.example .envrc && direnv allow
+# direnv runs this file each time you cd into the repo, and undoes it when you leave.
+# .envrc is git-ignored. It holds no secrets: keys come from the macOS Keychain.
+
+# 1. Plain settings (database URLs, provider choice) from .env, if it exists.
+dotenv_if_exists .env
+
+# 2. API keys from the login Keychain. Add or replace a key once with:
+#      security add-generic-password -a "$USER" -s anthropic-api-key -U -w
+#    (-w with no value makes it prompt, so the key never lands in shell history.)
+keychain_export() {
+  local value
+  value="$(security find-generic-password -a "$USER" -s "$2" -w 2>/dev/null)" || return 0
+  [ -n "$value" ] && export "$1=$value"
+}
+keychain_export ANTHROPIC_API_KEY anthropic-api-key
+keychain_export OPENAI_API_KEY openai-api-key

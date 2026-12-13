@@ -1,0 +1,16 @@
+# .github/workflows/ci.yml: install from the lock and run the offline tests.
+# No API keys, no model calls, no deployment.
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.3.2
+        with:
+          version: "0.13.15"             # the uv that wrote uv.lock, so uv sync --locked agrees
+      - run: uv sync --locked
+      - run: uv run pytest tests -q

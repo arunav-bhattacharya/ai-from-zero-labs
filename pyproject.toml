@@ -1,0 +1,51 @@
+# pyproject.toml: the course's main Python project (managed by uv).
+# Add a library:      uv add <name>        (writes it here and to uv.lock)
+# Run a lesson file:  uv run python w03/first_call.py
+# Frameworks that clash with these pins live in envs/<name>/ (see README.md).
+[project]
+name = "ai-from-zero-labs"
+version = "0.1.0"
+description = "Hands-on code for the course AI Engineer, from zero (macOS on Apple Silicon)."
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "anthropic>=2.3",          # Claude SDK; 2.x is the version the course teaches
+    "openai>=3.37",            # OpenAI SDK; also talks to Ollama at localhost:11434/v1
+    "httpx>=0.28",
+    "pydantic>=2.12",
+    "numpy>=2.3",
+    "psycopg[binary]>=3.3",    # Postgres driver
+    "pgvector>=0.5",           # pgvector types for psycopg
+    "faker==40.43.0",          # fake users and bills (helper/fakedata.py); pinned: output changes between versions
+    "fastapi>=0.135.0",        # the bot's API (w10/app.py, helper/api.py); 0.135 adds fastapi.sse
+    "uvicorn>=0.54.0",         # serves the API; w10/requirements.txt pins both for the container
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.0",          # lets VS Code run notebooks with this .venv
+    "pytest>=9.0",
+    "ruff>=0.17",
+]
+ui = [
+    "streamlit>=1.68.0",       # the chat page (ui/app.py); not in the container image
+]
+
+[tool.uv]
+default-groups = ["dev", "ui"]  # uv sync installs both; the image uses w10/requirements.txt, not these groups
+
+# Build setup: installs the repo root on the import path of .venv, so
+# `from llm import chat` works from every section folder once w03d1 creates llm.py.
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+bypass-selection = true
+
+[tool.hatch.build]
+dev-mode-dirs = ["."]
+
+[tool.ruff]
+line-length = 110
+extend-exclude = ["envs"]

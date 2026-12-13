@@ -1,0 +1,8 @@
+[
+  {"id": "B-101", "biller": "Power Co", "amount": 84.2, "due": "2026-11-05", "status": "due"},
+  {"id": "B-102", "biller": "Water Co", "amount": 41.75, "due": "2026-11-09", "status": "paid"},
+  {"id": "B-103", "biller": "Power Co", "amount": 91.1, "due": "2026-12-05", "status": "due"},
+  {"id": "B-104", "biller": "Net Co", "amount": 59.99, "due": "2026-11-02", "status": "late"},
+  {"id": "B-105", "biller": "Card Co", "amount": 1250.0, "due": "2026-11-20", "status": "due"},
+  {"id": "B-106", "biller": "Net Co", "amount": 59.99, "due": "2026-12-02", "status": "due"}
+]

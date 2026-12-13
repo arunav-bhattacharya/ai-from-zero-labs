@@ -1,0 +1,60 @@
+# compose.yaml: local services for the course. Ollama is NOT here: it runs as a Mac app,
+# because containers on a Mac cannot use the Apple GPU.
+#   make up       start Postgres (with pgvector) and Phoenix
+#   make oracle   also start Oracle Database Free (about 2 GB of RAM)
+#   make down     stop everything (data stays in the named volumes)
+# Ports bind to 127.0.0.1, so nothing is open to your network (and no firewall prompt).
+name: aifz
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg18
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-course}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-course}
+      POSTGRES_DB: ${POSTGRES_DB:-course}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      # Postgres 18 images keep data under /var/lib/postgresql (not .../data).
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  phoenix:
+    # Tracing UI (w10d1). Pinned so the UI does not change under you; bump it on purpose.
+    image: arizephoenix/phoenix:version-20.26.1
+    environment:
+      PHOENIX_WORKING_DIR: /mnt/data
+    ports:
+      - "127.0.0.1:6006:6006"   # web UI and OTLP over HTTP
+      - "127.0.0.1:4317:4317"   # OTLP over gRPC
+    volumes:
+      - phoenixdata:/mnt/data
+
+  oracle:
+    # Oracle AI Database 26ai Free (version 23.26.x). Native arm64 image, no Rosetta needed.
+    image: gvenzl/oracle-free:23
+    profiles: ["oracle"]
+    environment:
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD:-course}
+      APP_USER: ${ORACLE_APP_USER:-course}
+      APP_USER_PASSWORD: ${ORACLE_APP_PASSWORD:-course}
+    ports:
+      - "127.0.0.1:1521:1521"   # service name FREEPDB1
+    volumes:
+      - oradata:/opt/oracle/oradata
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+volumes:
+  pgdata:
+  phoenixdata:
+  oradata:

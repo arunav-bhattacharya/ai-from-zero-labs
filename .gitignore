@@ -1,0 +1,49 @@
+# Secrets and local settings (keys live in the Keychain, never in the repo)
+.env
+.envrc
+*.pem
+
+# Python and uv
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+dist/
+build/
+
+# Framework sandboxes keep their lock files, but not their environments
+envs/*/.venv/
+
+# Model files and training output (large; rebuild or re-download them)
+*.gguf
+*.safetensors
+adapters/
+fused_model/
+/models/
+
+# Local runtime data
+temporal.db
+*.sqlite3
+traces/
+
+# macOS
+.DS_Store
+
+# Tools and agents local data: billpay.db is rebuilt by w08/billpay_db.py, the rest is made on first run
+w08/*.db
+w08/memories/
+lg/threads.db
+lg/trace.jsonl
+
+# Advanced agents local data: approvals, audit log, mas/ checkpoints and eval results
+w09/*.db
+w09/audit.jsonl
+w09/pending.log
+mas/mas_checkpoints.db
+mas/evals/results/
+
+# Capstone local data: helper.fakedata rebuilds the database; traces are logs
+helper/data/
+evals/helper_results/traces.jsonl
