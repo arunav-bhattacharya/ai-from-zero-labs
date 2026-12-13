@@ -1,0 +1,39 @@
+name: Problem in a lesson
+description: A step does not work as the lesson says, a fact is wrong, or a link is broken.
+title: "Lesson: "
+labels: [lesson]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. One problem in each issue makes the fix faster. Do not paste API keys, passwords or personal data here.
+  - type: input
+    id: lesson
+    attributes:
+      label: Lesson
+      description: The lesson title, or the address of the page.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem
+      options:
+        - A step or a command does not work
+        - A fact or a number is wrong or out of date
+        - The text is not clear
+        - A diagram, video or audio problem
+        - A broken link
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: For a wrong fact, a link to the page that shows the correct value.

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question
+    url: https://github.com/arunav-bhattacharya/ai-from-zero-labs/discussions/new?category=q-a
+    about: Questions about a lesson, an idea or your own code go to Discussions, so other learners can find the answer.
+  - name: The course site
+    url: https://ai-engineer-from-zero.ai-arunav.workers.dev
+    about: The lessons, the guided tours and the videos.

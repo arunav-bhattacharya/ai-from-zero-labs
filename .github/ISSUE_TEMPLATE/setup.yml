@@ -1,0 +1,37 @@
+name: Setup problem
+description: The starter does not install, a setup check fails, or make doctor shows FAIL.
+title: "Setup: "
+labels: [setup]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Try the Recovery table in README.md first. Do not paste API keys, passwords or personal data here.
+  - type: textarea
+    id: command
+    attributes:
+      label: The command you ran
+      placeholder: uv sync --locked
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: The output
+      description: Paste the full output. Remove any key or password first.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of make doctor
+      render: text
+  - type: input
+    id: system
+    attributes:
+      label: Your system
+      placeholder: macOS 15.4, M2, uv 0.13.15
+    validations:
+      required: true
