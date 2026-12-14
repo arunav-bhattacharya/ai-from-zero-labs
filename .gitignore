@@ -47,3 +47,8 @@ mas/evals/results/
 # Capstone local data: helper.fakedata rebuilds the database; traces are logs
 helper/data/
 evals/helper_results/traces.jsonl
+helper/review/out/
+
+# RAG files written by rag.make_docs, rag.more_docs and rag.ingest
+rag/docs/
+rag/index/
